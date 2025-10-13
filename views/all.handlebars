@@ -1,14 +1,17 @@
 <h2>Todas as Tarefas:</h2>
+
+<nav>
+  <a href="/tasks">Todas</a> |
+  <a href="/tasks?status=pending">Pendentes</a> |
+  <a href="/tasks?status=done">Concluídas</a>
+</nav>
+
 {{#if tasks.length}}
   <ul>
     {{#each tasks}}
       <li>
-        <b>{{this.title}}</b> - {{this.description}} - 
-        {{#if this.done}}
-            ✅ Concluída
-        {{else}}
-            🕗 Pendente
-        {{/if}}
+        <b>{{this.title}}</b> - {{this.description}} - {{this.priority}} - {{this.dueDate}} -
+        {{#if this.done}}✅ Concluída{{else}}🕗 Pendente{{/if}}
         <a href="/tasks/edit/{{this.id}}">Editar</a>
         <form style="display:inline;" method="post" action="/tasks/delete">
           <input type="hidden" name="id" value="{{this.id}}"/>

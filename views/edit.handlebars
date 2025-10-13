@@ -5,8 +5,17 @@
   <input type="text" name="title" value="{{task.title}}" required/><br>
   <label>Descrição:</label><br>
   <input type="text" name="description" value="{{task.description}}" /><br><br>
-  <label for="done">Concluída?</label>
-  <input type="checkbox" id="done" name="done" {{#if task.done}}checked{{/if}}/>
+  <label>Prioridade:</label><br>
+  <select name="priority">
+  <option value="Baixa" {{#ifEquals task.priority "Baixa"}}selected{{/ifEquals}}>Baixa</option>
+  <option value="Média" {{#ifEquals task.priority "Média"}}selected{{/ifEquals}}>Média</option>
+  <option value="Alta" {{#ifEquals task.priority "Alta"}}selected{{/ifEquals}}>Alta</option>
+  </select><br><br>
+  <label>Data de Entrega:</label><br>
+  <input type="date" name="dueDate" value="{{task.dueDate}}" />
   <br><br>
+  <label for="done">Concluída?</label>
+  <input type="checkbox" id="done" name="done" {{#if task.done}}checked{{/if}}/><br><br>
+  
   <button type="submit">Salvar Alterações</button>
 </form>
