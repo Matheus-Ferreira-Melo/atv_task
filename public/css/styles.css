@@ -4,17 +4,18 @@
    ========================= */
 
 :root {
-  --bg: #0f1724;
+  --bg: #0e1522;
   --card: #18263e;
   --accent: #7c3aed;
   --accent-light: #a78bfa;
   --success: #10b981;
   --danger: #ef4444;
+  --warning: #facc15;
   --text: #e6eef8;
   --muted: #94a3b8;
-  --radius: 10px;
-  --shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-  --transition: 0.2s ease-in-out;
+  --radius: 12px;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --transition: 0.25s ease-in-out;
 }
 
 body {
@@ -24,39 +25,45 @@ body {
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* =========================
    Cabeçalho e navegação
    ========================= */
 header {
-  background: var(--card);
-  padding: 1rem 2rem;
+  background: linear-gradient(90deg, var(--card), #1f2e4a);
+  padding: 1.2rem 2rem;
   box-shadow: var(--shadow);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 header h1 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
   color: var(--accent-light);
 }
 
 nav a {
   color: var(--text);
   text-decoration: none;
-  margin: 0 0.5rem;
-  padding: 0.4rem 0.8rem;
+  margin: 0 0.6rem;
+  padding: 0.5rem 0.9rem;
   border-radius: var(--radius);
   transition: var(--transition);
+  font-weight: 500;
 }
 
 nav a:hover {
   background: var(--accent);
   color: #fff;
+  box-shadow: 0 0 12px var(--accent);
 }
 
 /* =========================
@@ -64,11 +71,13 @@ nav a:hover {
    ========================= */
 main {
   max-width: 800px;
-  margin: 2rem auto;
+  width: 90%;
+  margin: 2.5rem auto;
   background: var(--card);
   padding: 2rem;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  animation: fadeIn 0.6s ease;
 }
 
 /* =========================
@@ -76,7 +85,9 @@ main {
    ========================= */
 h2 {
   color: var(--accent-light);
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
+  text-align: center;
+  font-weight: 600;
 }
 
 /* =========================
@@ -90,30 +101,46 @@ ul {
 
 li {
   background: rgba(255, 255, 255, 0.05);
-  margin-bottom: 0.75rem;
-  padding: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.2rem;
   border-radius: var(--radius);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: var(--transition);
+}
+
+li:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
 }
 
 li b {
   color: var(--accent-light);
+  font-size: 1.05rem;
+}
+
+li span {
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 li a {
   color: var(--accent-light);
   text-decoration: none;
-  margin-right: 0.5rem;
+  margin-right: 0.7rem;
   font-weight: 600;
+  transition: var(--transition);
 }
 
 li a:hover {
+  color: #fff;
   text-decoration: underline;
 }
 
+/* Botão excluir (inline) */
 li form {
   display: inline;
 }
@@ -122,7 +149,7 @@ li button {
   background: var(--danger);
   color: #fff;
   border: none;
-  padding: 0.4rem 0.7rem;
+  padding: 0.45rem 0.8rem;
   border-radius: var(--radius);
   cursor: pointer;
   font-weight: bold;
@@ -130,7 +157,8 @@ li button {
 }
 
 li button:hover {
-  background: #b91c1c;
+  background: #dc2626;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
 }
 
 /* =========================
@@ -139,7 +167,7 @@ li button:hover {
 form {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 0.9rem;
 }
 
 label {
@@ -148,11 +176,13 @@ label {
 }
 
 input[type="text"],
-textarea {
-  padding: 0.7rem 1rem;
+input[type="date"],
+textarea,
+select {
+  padding: 0.8rem 1rem;
   border-radius: var(--radius);
-  border: none;
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.07);
   color: var(--text);
   outline: none;
   font-size: 1rem;
@@ -160,15 +190,18 @@ textarea {
 }
 
 input[type="text"]:focus,
-textarea:focus {
-  background: rgba(255, 255, 255, 0.15);
+textarea:focus,
+select:focus,
+input[type="date"]:focus {
+  background: rgba(255, 255, 255, 0.12);
   box-shadow: 0 0 0 2px var(--accent);
 }
 
 /* Checkbox */
 input[type="checkbox"] {
-  transform: scale(1.2);
+  transform: scale(1.3);
   margin-right: 0.5rem;
+  accent-color: var(--accent);
 }
 
 /* =========================
@@ -178,15 +211,18 @@ button {
   background: var(--accent);
   color: #fff;
   border: none;
-  padding: 0.6rem 1rem;
+  padding: 0.7rem 1.2rem;
   border-radius: var(--radius);
   font-weight: bold;
   cursor: pointer;
   transition: var(--transition);
+  align-self: start;
 }
 
 button:hover {
   background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.5);
 }
 
 /* =========================
@@ -195,28 +231,45 @@ button:hover {
 p {
   color: var(--muted);
   line-height: 1.5;
+  text-align: center;
+  margin-top: 1rem;
 }
 
 /* =========================
    Responsividade
    ========================= */
 @media (max-width: 600px) {
-  main {
-    margin: 1rem;
-    padding: 1rem;
-  }
-
   header {
     flex-direction: column;
     text-align: center;
+    gap: 0.8rem;
+  }
+
+  main {
+    margin: 1.2rem;
+    padding: 1.2rem;
   }
 
   li {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.5rem;
   }
 
   li button {
-    margin-top: 0.5rem;
+    width: 100%;
+    margin-top: 0.4rem;
   }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* =========================
+   Animações sutis
+   ========================= */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
