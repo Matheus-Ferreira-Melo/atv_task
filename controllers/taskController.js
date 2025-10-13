@@ -3,11 +3,19 @@ const Task = require('../models/task'); // O Controller precisa do Model para in
 module.exports = {
   // Função para RENDERIZAR a página com todas as tarefas
   async showTasks(req, res) {
-    // Pede ao Model para buscar TODAS as tarefas no banco. `raw: true` simplifica os dados.
-    const tasks = await Task.findAll({ raw: true });
-    // Renderiza a view 'all.handlebars' e envia o objeto { tasks } com os dados do banco
-    res.render('all', { tasks });
-  },
+  // Pega o parâmetro de query "status" (?status=done ou ?status=pending)
+  const status = req.query.status;
+  let whereClause = {};
+
+  if (status === 'done') whereClause.done = true;
+  if (status === 'pending') whereClause.done = false;
+
+  // Busca as tarefas filtradas ou todas, caso status não exista
+  const tasks = await Task.findAll({ where: whereClause, raw: true });
+
+  // Envia para a view, incluindo o filtro atual
+  res.render('all', { tasks, filter: status });
+},
 
   // Função para RENDERIZAR a página de criação de tarefa
   createTask(req, res) {
@@ -20,7 +28,9 @@ module.exports = {
     await Task.create({
       title: req.body.title,
       description: req.body.description,
+      priority: req.body.priority,
       done: false, // O status inicial é sempre 'false'
+      dueDate: req.body.dueDate || null,
     });
     // Redireciona o usuário para a página inicial após a criação
     res.redirect('/tasks');
@@ -44,8 +54,11 @@ module.exports = {
       {
         title: req.body.title,
         description: req.body.description,
+        priority: req.body.priority,
         // Lógica para checkbox: se ele for marcado, req.body.done será 'on', senão será 'undefined'.
         done: req.body.done === 'on' ? true : false,
+        dueDate: req.body.dueDate || null,
+
       },
       { where: { id: id } } // Cláusula WHERE: atualize APENAS a tarefa com este id
     );
