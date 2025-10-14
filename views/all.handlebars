@@ -9,14 +9,21 @@
 {{#if tasks.length}}
   <ul>
     {{#each tasks}}
-      <li>
-        <b>{{this.title}}</b> - {{this.description}} - {{this.priority}} - {{this.dueDate}} -
-        {{#if this.done}}✅ Concluída{{else}}🕗 Pendente{{/if}}
-        <a href="/tasks/edit/{{this.id}}">Editar</a>
-        <form style="display:inline;" method="post" action="/tasks/delete">
-          <input type="hidden" name="id" value="{{this.id}}"/>
-          <button type="submit">Excluir</button>
-        </form>
+      <li class="{{this.priorityClass}}">
+        <div>
+          <b>{{this.title}}</b> — {{this.description}}<br>
+          <span>📅 Prazo: {{this.dueDate}}</span><br>
+          <span>🔥 Prioridade: {{this.priority}}</span><br>
+          <span>{{#if this.done}}✅ Concluída{{else}}🕗 Pendente{{/if}}</span>
+        </div>
+
+        <div>
+          <a href="/tasks/edit/{{this.id}}">✏️ Editar</a>
+          <form style="display:inline;" method="post" action="/tasks/delete">
+            <input type="hidden" name="id" value="{{this.id}}" />
+            <button type="submit">🗑️ Excluir</button>
+          </form>
+        </div>
       </li>
     {{/each}}
   </ul>

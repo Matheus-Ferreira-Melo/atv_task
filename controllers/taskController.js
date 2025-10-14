@@ -2,18 +2,28 @@ const Task = require('../models/task'); // O Controller precisa do Model para in
 
 module.exports = {
   // Função para RENDERIZAR a página com todas as tarefas
-  async showTasks(req, res) {
-  // Pega o parâmetro de query "status" (?status=done ou ?status=pending)
+async showTasks(req, res) {
+  
+  // Captura o parâmetro de query (?status=done ou ?status=pending)
   const status = req.query.status;
-  let whereClause = {};
+  const whereClause = {};
 
   if (status === 'done') whereClause.done = true;
   if (status === 'pending') whereClause.done = false;
 
-  // Busca as tarefas filtradas ou todas, caso status não exista
-  const tasks = await Task.findAll({ where: whereClause, raw: true });
+  // Busca tarefas filtradas ou todas, caso não haja filtro
+  let tasks = await Task.findAll({ where: whereClause, raw: true });
 
-  // Envia para a view, incluindo o filtro atual
+  // Adiciona uma classe CSS conforme a prioridade (Alta, Média, Baixa)
+  tasks = tasks.map(task => {
+    let cssClass = '';
+    if (task.priority === 'Alta') cssClass = 'priority-alta';
+    else if (task.priority === 'Média') cssClass = 'priority-media';
+    else cssClass = 'priority-baixa';
+    return { ...task, priorityClass: cssClass };
+  });
+
+  // Renderiza a view com as tarefas e o filtro atual
   res.render('all', { tasks, filter: status });
 },
 

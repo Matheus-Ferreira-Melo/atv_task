@@ -273,3 +273,21 @@ p {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* =========================
+   Cores por prioridade
+   ========================= */
+.priority-alta {
+  border-left: 6px solid var(--danger);
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.priority-media {
+  border-left: 6px solid var(--warning);
+  background: rgba(250, 204, 21, 0.12);
+}
+
+.priority-baixa {
+  border-left: 6px solid var(--success);
+  background: rgba(16, 185, 129, 0.12);
+}
